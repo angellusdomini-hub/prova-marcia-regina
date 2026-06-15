@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avaliação de História - História Econômica do Paraná</title>
+  <style>
+    :root {
+      --bg: #eef3ef;
+      --paper: #fffdf8;
+      --ink: #24312a;
+      --muted: #5e6b61;
+      --primary: #235f43;
+      --primary-dark: #17422e;
+      --accent: #8a5a1f;
+      --line: #d7e2d8;
+      --soft: #edf5ee;
+      --good: #19764b;
+      --bad: #a23a32;
+      --shadow: 0 16px 36px rgba(24, 54, 37, .12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background:
+        linear-gradient(135deg, rgba(35, 95, 67, .08), rgba(138, 90, 31, .08)),
+        var(--bg);
+      color: var(--ink);
+    }
+
+    .container {
+      width: min(1080px, 94vw);
+      margin: 22px auto 34px;
+    }
+
+    .header,
+    .panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .header {
+      padding: 24px;
+      border-top: 8px solid var(--primary);
+    }
+
+    .school-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--line);
+    }
+
+    h1, h2 {
+      margin: 0;
+      line-height: 1.15;
+      color: var(--primary-dark);
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 44px);
+      max-width: 880px;
+    }
+
+    h2 {
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+
+    .subtitle {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 760px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .info {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fbf7;
+    }
+
+    .info b {
+      display: block;
+      margin-bottom: 4px;
+      color: var(--primary);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .panel {
+      margin-top: 16px;
+      padding: 22px;
+    }
+
+    .student-box {
+      display: grid;
+      grid-template-columns: 1.3fr .7fr .7fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #bfcfc1;
+      border-radius: 8px;
+      font-size: 16px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    input[type="text"]:focus {
+      outline: 3px solid rgba(35, 95, 67, .18);
+      border-color: var(--primary);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    button {
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 15px;
+      transition: transform .16s ease, filter .16s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.03);
+    }
+
+    .primary { background: var(--primary); color: #fff; }
+    .secondary { background: var(--accent); color: #fff; }
+    .light { background: #e7efe7; color: var(--primary-dark); }
+
+    .note {
+      margin: 16px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .hidden { display: none !important; }
+
+    .question {
+      margin: 14px 0;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fffaf0;
+    }
+
+    .q-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: start;
+      margin-bottom: 10px;
+    }
+
+    .q-title {
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1.35;
+    }
+
+    .level {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 8px;
+      align-items: start;
+      min-height: 44px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      cursor: pointer;
+      line-height: 1.35;
+    }
+
+    .option:hover {
+      border-color: var(--primary);
+      background: #f7fbf8;
+    }
+
+    .option input {
+      margin-top: 2px;
+      transform: scale(1.1);
+    }
+
+    .score-card {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-left: 8px solid var(--primary);
+      border-radius: 8px;
+      background: #f8fbf7;
+    }
+
+    .score {
+      margin: 8px 0;
+      color: var(--primary-dark);
+      font-size: 34px;
+      font-weight: 900;
+    }
+
+    .result-item {
+      margin: 12px 0;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-left: 7px solid #b7c5b9;
+      border-radius: 8px;
+      background: #fff;
+    }
+
+    .result-item.correct { border-left-color: var(--good); }
+    .result-item.wrong { border-left-color: var(--bad); }
+    .correct-text { color: var(--good); font-weight: 800; }
+    .wrong-text { color: var(--bad); font-weight: 800; }
+
+    .footer-note {
+      margin: 18px 0 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 780px) {
+      .container { width: 96vw; margin-top: 10px; }
+      .header, .panel { padding: 16px; }
+      .info-grid, .student-box { grid-template-columns: 1fr; }
+      .q-top { grid-template-columns: 1fr; }
+      .level { width: max-content; }
+      button { width: 100%; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .container { width: 100%; margin: 0; }
+      .header, .panel {
+        box-shadow: none;
+        border-color: #bbb;
+      }
+      .actions, #startPanel, #quizPanel { display: none !important; }
+      #resultPanel { display: block !important; }
+      .question, .result-item, .score-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="header">
+      <div class="school-line">
+        <span class="tag">Escola Estadual Herbert de Souza</span>
+        <span class="tag">Professora Marcia</span>
+        <span class="tag">História</span>
+      </div>
+      <h1>Avaliação de História Econômica do Paraná</h1>
+      <p class="subtitle">Economia, trabalho, território, ciclos produtivos e transformações sociais no Paraná.</p>
+
+      <div class="info-grid" aria-label="Informações da avaliação">
+        <div class="info"><b>Valor</b><span>1,5 pontos</span></div>
+        <div class="info"><b>Série</b><span>2ª série do Ensino Médio</span></div>
+        <div class="info"><b>Questões</b><span>15 questões sorteadas</span></div>
+        <div class="info"><b>Composição</b><span>5 fáceis, 7 médias e 3 difíceis</span></div>
+      </div>
+    </section>
+
+    <section class="panel" id="startPanel">
+      <h2>Identificação do estudante</h2>
+      <div class="student-box">
+        <div>
+          <label for="studentName">Nome completo</label>
+          <input type="text" id="studentName" autocomplete="name" placeholder="Digite seu nome">
+        </div>
+        <div>
+          <label for="studentClass">Turma</label>
+          <input type="text" id="studentClass" placeholder="Ex.: 2ª série">
+        </div>
+        <div>
+          <label for="studentDate">Data</label>
+          <input type="text" id="studentDate" placeholder="__/__/____">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" type="button" id="startButton">Iniciar avaliação</button>
+        <button class="light" type="button" id="previewButton">Gerar novo sorteio</button>
+      </div>
+
+      <p class="note"><b>Instrução:</b> leia cada questão com atenção e marque apenas uma alternativa. Ao concluir, o sistema calculará a nota e exibirá o relatório com respostas, gabarito e pontuação.</p>
+    </section>
+
+    <section class="panel hidden" id="quizPanel">
+      <h2>Questões da avaliação</h2>
+      <p id="quizInfo" class="note"></p>
+      <form id="quizForm"></form>
+      <div class="actions">
+        <button type="button" class="primary" id="finishButton">Concluir avaliação</button>
+        <button type="button" class="light" id="clearButton">Limpar respostas</button>
+      </div>
+    </section>
+
+    <section class="panel hidden" id="resultPanel">
+      <h2>Relatório da avaliação</h2>
+      <div id="resultContent"></div>
+      <div class="actions">
+        <button class="secondary" type="button" id="printButton">Gerar / salvar PDF</button>
+        <button class="light" type="button" id="newButton">Nova avaliação</button>
+      </div>
+    </section>
+
+    <p class="footer-note">Arquivo HTML gerador de avaliações - banco interno com 45 questões.</p>
+  </main>
+
+  <script>
+    const CONFIG = {
+      pointsPerQuestion: 0.1,
+      picks: { facil: 5, media: 7, dificil: 3 },
+      labels: { facil: "Fácil", media: "Média", dificil: "Difícil" }
+    };
+
+    const BANK = {
+      facil: [
+        ["Qual produto teve grande importância na ocupação e no tropeirismo paranaense?", ["Mate", "Petróleo", "Cacau", "Borracha"], 0],
+        ["Os tropeiros foram importantes porque ligavam regiões por meio do:", ["Transporte de tropas, mercadorias e alimentos", "Comércio marítimo com a Europa", "Plantio exclusivo de café", "Trabalho industrial urbano"], 0],
+        ["A erva-mate foi um dos principais produtos da economia paranaense no século XIX e início do século XX. Ela era usada principalmente para:", ["Consumo como bebida e comércio", "Produção de automóveis", "Fabricação de ouro", "Extração de sal"], 0],
+        ["A madeira, especialmente a araucária, tornou-se importante no Paraná devido à:", ["Exploração florestal e expansão das serrarias", "Mineração de diamantes", "Produção de açúcar no litoral", "Pesca oceânica"], 0],
+        ["A economia paranaense se desenvolveu em diferentes regiões do estado. Isso mostra que ela foi:", ["Diversificada", "Apenas industrial", "Sem agricultura", "Sem comércio"], 0],
+        ["No litoral paranaense, Paranaguá se destacou historicamente por sua função de:", ["Porto e comércio", "Capital federal", "Centro de mineração de ouro", "Cidade sem ligação econômica"], 0],
+        ["A agricultura é uma atividade importante no Paraná porque o estado possui:", ["Grande produção rural e diversidade de cultivos", "Apenas produção de petróleo", "Ausência de terras agricultáveis", "Economia sem ligação com o campo"], 0],
+        ["A imigração europeia contribuiu para a economia paranaense por meio de:", ["Trabalho, agricultura, comércio e formação de colônias", "Fim de todas as atividades rurais", "Isolamento completo do estado", "Substituição do porto por minas"], 0],
+        ["A palavra 'ciclo econômico' pode ser entendida como:", ["Período em que uma atividade produtiva ganha destaque", "Mapa político de uma cidade", "Tipo de eleição", "Religião oficial"], 0],
+        ["A economia do Paraná se relaciona com sua história porque:", ["As atividades produtivas influenciaram povoamento, trabalho e sociedade", "A economia não altera a vida social", "O estado não teve atividades comerciais", "A história econômica trata apenas de guerras"], 0],
+        ["O café teve grande expansão no norte do Paraná principalmente no:", ["Século XX", "Século XVI", "Período pré-colonial", "Primeiro ano da colonização portuguesa"], 0],
+        ["A industrialização paranaense está relacionada ao crescimento de:", ["Cidades, energia, transporte e agroindústrias", "Feitorias de pau-brasil", "Engenhos açucareiros coloniais", "Capitanias hereditárias no litoral"], 0],
+        ["Cooperativas agrícolas são organizações criadas para:", ["Unir produtores e fortalecer produção e comercialização", "Impedir qualquer venda rural", "Substituir escolas", "Eliminar a agricultura familiar"], 0],
+        ["A economia paranaense atual possui forte presença do:", ["Agronegócio e da indústria", "Comércio exclusivo de ouro colonial", "Monopólio da pesca de baleias", "Cultivo único de cana no litoral"], 0],
+        ["O transporte foi importante para a economia do Paraná porque:", ["Facilitou circulação de pessoas, produtos e mercados", "Impediu o comércio regional", "Eliminou a produção agrícola", "Fechou o porto de Paranaguá"], 0]
+      ],
+      media: [
+        ["Por que o tropeirismo ajudou na formação de vilas e caminhos no Paraná?", ["Porque criou rotas de circulação, pousos, comércio e contatos entre regiões", "Porque proibiu qualquer comércio terrestre", "Porque ocorreu somente dentro de fábricas", "Porque dependia apenas de navios europeus"], 0],
+        ["A exploração da erva-mate pode ser relacionada à formação econômica do Paraná porque:", ["Gerou riqueza, trabalho, exportações e influência política regional", "Foi irrelevante para o comércio", "Aconteceu apenas no litoral sem circulação interna", "Eliminou todas as outras atividades"], 0],
+        ["A extração da madeira trouxe crescimento econômico, mas também causou:", ["Desmatamento e impactos ambientais", "Fim das ferrovias", "Proibição da urbanização", "Desaparecimento da agricultura"], 0],
+        ["A construção de ferrovias no Paraná esteve ligada à necessidade de:", ["Transportar produtos e integrar áreas produtoras aos mercados", "Impedir a chegada de imigrantes", "Substituir toda atividade agrícola", "Fechar as cidades do interior"], 0],
+        ["A expansão cafeeira no norte do Paraná contribuiu para:", ["Povoamento, urbanização e valorização de terras", "Abandono completo do interior", "Fim das cidades médias", "Desaparecimento das relações de trabalho"], 0],
+        ["A colonização por imigrantes no Paraná gerou mudanças econômicas porque:", ["Introduziu técnicas, pequenas propriedades, comércio local e novas formas de trabalho", "Acabou com toda diversidade cultural", "Impediu a produção de alimentos", "Eliminou a formação de comunidades"], 0],
+        ["O porto de Paranaguá é estratégico para a economia do estado porque:", ["Liga a produção paranaense aos mercados nacionais e internacionais", "Atende apenas ao turismo local", "Não movimenta cargas agrícolas", "Fica sem relação com exportações"], 0],
+        ["A modernização agrícola no Paraná trouxe aumento de produtividade, mas também:", ["Concentração fundiária, mecanização e mudanças no trabalho rural", "Fim da tecnologia no campo", "Retorno exclusivo ao tropeirismo", "Proibição das cooperativas"], 0],
+        ["As cooperativas agroindustriais se tornaram importantes porque:", ["Organizam produção, beneficiamento, crédito e venda de produtos", "Substituem completamente o Estado", "Atuam apenas em mineração", "Não têm relação com agricultores"], 0],
+        ["A economia paranaense não pode ser explicada por um único produto porque:", ["Diferentes regiões e períodos tiveram atividades variadas", "Só existiu produção de café", "Nunca houve indústria no estado", "O litoral não participou da economia"], 0],
+        ["O crescimento de Curitiba e de outras cidades paranaenses se relaciona com:", ["Serviços, comércio, indústria, migração e infraestrutura", "Isolamento rural permanente", "Ausência de transporte", "Fim do setor público"], 0],
+        ["A relação entre campo e cidade no Paraná é importante porque:", ["A produção rural movimenta transporte, indústria, comércio e serviços urbanos", "As cidades não consomem produtos do campo", "O campo não utiliza máquinas", "A economia urbana impede exportações"], 0],
+        ["A agroindústria transforma matérias-primas agrícolas em:", ["Produtos com maior valor comercial", "Minérios raros", "Moeda colonial", "Terras devolutas"], 0],
+        ["A história econômica do Paraná também envolve conflitos porque:", ["A posse da terra, o trabalho e o uso de recursos naturais geraram disputas", "A economia sempre foi igualitária", "Não houve desigualdade social", "Toda mudança ocorreu sem impacto"], 0],
+        ["O estudo da economia paranaense ajuda a compreender:", ["Como trabalho, produção e território moldaram a sociedade do estado", "Apenas datas políticas sem relação social", "Somente acontecimentos europeus", "Uma história sem trabalhadores"], 0]
+      ],
+      dificil: [
+        ["A transição de uma economia baseada em erva-mate e madeira para uma economia agroindustrial indica:", ["Mudanças tecnológicas, integração de mercados e reorganização do trabalho", "Ausência de transformação histórica", "Volta ao período colonial açucareiro", "Fim definitivo da agricultura"], 0],
+        ["A expansão cafeeira no norte do Paraná pode ser analisada como processo de fronteira econômica porque:", ["Envolveu ocupação de terras, migração, especulação, trabalho rural e criação de cidades", "Ocorreu sem deslocamento populacional", "Não alterou a paisagem", "Foi atividade apenas artesanal"], 0],
+        ["A modernização do campo paranaense aumentou a produtividade, mas aprofundou desafios sociais ao:", ["Reduzir postos de trabalho tradicionais e favorecer produtores com maior capital", "Distribuir terra igualmente a todos", "Eliminar a mecanização", "Impedir a exportação agrícola"], 0],
+        ["O papel das cooperativas no Paraná revela uma economia marcada por:", ["Articulação entre pequenos e médios produtores, crédito, tecnologia e mercado", "Produção sem organização coletiva", "Ausência de agroindústria", "Dependência exclusiva do ouro"], 0],
+        ["A exploração da madeira e da araucária permite discutir desenvolvimento econômico e:", ["Sustentabilidade, desmatamento e uso dos recursos naturais", "Neutralidade ambiental de toda atividade produtiva", "Fim das estradas", "Ausência de comércio exterior"], 0],
+        ["O porto de Paranaguá expressa a integração do Paraná à economia global porque:", ["Escoa produtos agrícolas e industriais para diferentes mercados", "Funciona apenas como patrimônio turístico", "Não depende de infraestrutura", "Movimenta somente produtos coloniais"], 0],
+        ["A história econômica paranaense deve considerar trabalhadores indígenas, caboclos, negros, imigrantes e migrantes porque:", ["Diferentes grupos sociais participaram da construção econômica do estado", "Somente elites econômicas produziram riqueza", "Não houve diversidade social", "O trabalho não tem relação com economia"], 0],
+        ["A concentração fundiária no Paraná pode ser entendida como problema histórico porque:", ["Afeta acesso à terra, relações de trabalho e desigualdades regionais", "Impede qualquer produção em larga escala", "Resolve todos os conflitos no campo", "Não tem relação com política"], 0],
+        ["A economia do Paraná mostra permanências e mudanças, pois:", ["Algumas atividades tradicionais continuaram enquanto novas tecnologias e mercados transformaram a produção", "Nada mudou desde o tropeirismo", "A indústria eliminou o campo", "O estado deixou de exportar"], 0],
+        ["Ao relacionar economia e território no Paraná, percebe-se que:", ["Caminhos, portos, ferrovias, rodovias e cidades organizaram a circulação da riqueza", "O território não influencia a economia", "As atividades produtivas não dependem de transporte", "A economia ocorreu apenas em áreas isoladas"], 0],
+        ["A industrialização paranaense ligada ao agronegócio demonstra que:", ["Campo e indústria se conectam por cadeias produtivas", "A indústria não usa matéria-prima rural", "A agricultura desaparece com a indústria", "O setor de serviços deixa de existir"], 0],
+        ["A economia paranaense contemporânea deve ser analisada criticamente porque:", ["Crescimento econômico pode conviver com desigualdades sociais e impactos ambientais", "Todo crescimento distribui renda automaticamente", "Não há problemas ambientais no estado", "A tecnologia elimina conflitos sociais"], 0],
+        ["O tropeirismo, a erva-mate, a madeira, o café e a agroindústria são exemplos de:", ["Processos econômicos que marcaram épocas e regiões diferentes do Paraná", "Atividades sem ligação com a sociedade", "Um único ciclo ocorrido no mesmo lugar", "Fatos exclusivamente políticos"], 0],
+        ["A formação de cidades no Paraná esteve ligada à economia porque:", ["Atividades produtivas atraíram população, comércio, serviços e infraestrutura", "As cidades surgiram sem relação com circulação de riquezas", "A urbanização impediu mercados", "O interior permaneceu vazio"], 0],
+        ["A análise da História Econômica do Paraná permite concluir que:", ["A produção de riqueza dependeu de trabalho, recursos naturais, transporte, tecnologia e disputas sociais", "A economia estadual não teve conflitos", "O Paraná se desenvolveu sem trabalhadores", "A história econômica trata apenas de números"], 0]
+      ]
+    };
+
+    let selectedQuestions = [];
+
+    const elements = {
+      startPanel: document.getElementById("startPanel"),
+      quizPanel: document.getElementById("quizPanel"),
+      resultPanel: document.getElementById("resultPanel"),
+      quizForm: document.getElementById("quizForm"),
+      quizInfo: document.getElementById("quizInfo"),
+      resultContent: document.getElementById("resultContent"),
+      studentName: document.getElementById("studentName"),
+      studentClass: document.getElementById("studentClass"),
+      studentDate: document.getElementById("studentDate")
+    };
+
+    document.getElementById("startButton").addEventListener("click", startQuiz);
+    document.getElementById("previewButton").addEventListener("click", newQuizPreview);
+    document.getElementById("finishButton").addEventListener("click", finishQuiz);
+    document.getElementById("clearButton").addEventListener("click", resetCurrentAnswers);
+    document.getElementById("printButton").addEventListener("click", () => window.print());
+    document.getElementById("newButton").addEventListener("click", () => location.reload());
+
+    function shuffle(items) {
+      const copy = [...items];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pick(level, count) {
+      return shuffle(BANK[level])
+        .slice(0, count)
+        .map(([q, options, answer]) => ({ q, options, answer, level }));
+    }
+
+    function generateQuiz() {
+      selectedQuestions = shuffle([
+        ...pick("facil", CONFIG.picks.facil),
+        ...pick("media", CONFIG.picks.media),
+        ...pick("dificil", CONFIG.picks.dificil)
+      ]);
+    }
+
+    function newQuizPreview() {
+      generateQuiz();
+      alert("Novo sorteio gerado. Clique em 'Iniciar avaliação' para responder.");
+    }
+
+    function startQuiz() {
+      if (!elements.studentName.value.trim()) {
+        alert("Digite o nome completo do estudante antes de iniciar.");
+        elements.studentName.focus();
+        return;
+      }
+
+      generateQuiz();
+      renderQuiz();
+      elements.startPanel.classList.add("hidden");
+      elements.quizPanel.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderQuiz() {
+      elements.quizForm.replaceChildren();
+      elements.quizInfo.innerHTML = "Cada questão vale <b>0,1 ponto</b>. Nota máxima: <b>1,5 pontos</b>.";
+
+      selectedQuestions.forEach((question, index) => {
+        elements.quizForm.appendChild(createQuestionBlock(question, index));
+      });
+    }
+
+    function createQuestionBlock(question, index) {
+      const block = document.createElement("fieldset");
+      const top = document.createElement("div");
+      const title = document.createElement("legend");
+      const level = document.createElement("span");
+      const options = document.createElement("div");
+
+      block.className = "question";
+      top.className = "q-top";
+      title.className = "q-title";
+      level.className = "level";
+      options.className = "options";
+
+      title.textContent = `Questão ${index + 1}. ${question.q}`;
+      level.textContent = CONFIG.labels[question.level];
+
+      top.append(title, level);
+      block.appendChild(top);
+
+      question.options.forEach((option, optionIndex) => {
+        options.appendChild(createOption(index, optionIndex, option));
+      });
+
+      block.appendChild(options);
+      return block;
+    }
+
+    function createOption(questionIndex, optionIndex, optionText) {
+      const letters = ["A", "B", "C", "D"];
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      const text = document.createElement("span");
+
+      label.className = "option";
+      input.type = "radio";
+      input.name = `q${questionIndex}`;
+      input.value = optionIndex;
+      text.innerHTML = `<b>${letters[optionIndex]})</b> ${escapeHtml(optionText)}`;
+
+      label.append(input, text);
+      return label;
+    }
+
+    function resetCurrentAnswers() {
+      document.querySelectorAll("input[type='radio']").forEach(input => {
+        input.checked = false;
+      });
+    }
+
+    function finishQuiz() {
+      const unanswered = selectedQuestions
+        .map((_, index) => document.querySelector(`input[name="q${index}"]:checked`) ? null : index + 1)
+        .filter(Boolean);
+
+      if (unanswered.length) {
+        const message = `Há questões sem resposta: ${unanswered.join(", ")}. Deseja concluir mesmo assim?`;
+        if (!confirm(message)) return;
+      }
+
+      const results = selectedQuestions.map((question, index) => {
+        const checked = document.querySelector(`input[name="q${index}"]:checked`);
+        const studentAnswer = checked ? Number(checked.value) : null;
+        return {
+          question,
+          index,
+          studentAnswer,
+          isCorrect: studentAnswer === question.answer
+        };
+      });
+
+      renderResults(results);
+      elements.quizPanel.classList.add("hidden");
+      elements.resultPanel.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderResults(results) {
+      const correct = results.filter(item => item.isCorrect).length;
+      const total = selectedQuestions.length;
+      const score = (correct * CONFIG.pointsPerQuestion).toFixed(1).replace(".", ",");
+      const percent = Math.round((correct / total) * 100);
+      const name = elements.studentName.value.trim();
+      const turma = elements.studentClass.value.trim() || "________________";
+      const date = elements.studentDate.value.trim() || new Date().toLocaleDateString("pt-BR");
+
+      elements.resultContent.innerHTML = `
+        <div class="score-card">
+          <p><b>Escola:</b> Escola Estadual Herbert de Souza<br>
+          <b>Professora:</b> Marcia<br>
+          <b>Estudante:</b> ${escapeHtml(name)}<br>
+          <b>Turma:</b> ${escapeHtml(turma)}<br>
+          <b>Data:</b> ${escapeHtml(date)}<br>
+          <b>Componente curricular:</b> História Econômica do Paraná</p>
+          <div class="score">Nota: ${score} / 1,5</div>
+          <p><b>Acertos:</b> ${correct} de ${total} questões (${percent}%).</p>
+        </div>
+        ${results.map(resultTemplate).join("")}
+      `;
+    }
+
+    function resultTemplate(result) {
+      const letters = ["A", "B", "C", "D"];
+      const { question, studentAnswer, isCorrect, index } = result;
+      const studentText = studentAnswer === null
+        ? "Sem resposta"
+        : `${letters[studentAnswer]}) ${question.options[studentAnswer]}`;
+      const correctText = `${letters[question.answer]}) ${question.options[question.answer]}`;
+
+      return `
+        <div class="result-item ${isCorrect ? "correct" : "wrong"}">
+          <p><b>Questão ${index + 1} - Nível: ${CONFIG.labels[question.level]}</b></p>
+          <p><b>Pergunta:</b> ${escapeHtml(question.q)}</p>
+          <p><b>Resposta do aluno:</b> <span class="${isCorrect ? "correct-text" : "wrong-text"}">${escapeHtml(studentText)}</span></p>
+          <p><b>Resposta correta:</b> <span class="correct-text">${escapeHtml(correctText)}</span></p>
+        </div>
+      `;
+    }
+
+    function escapeHtml(value) {
+      return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+  </script>
+</body>
+</html>
